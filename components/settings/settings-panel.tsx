@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { DodgingButton } from "@/components/ui/dodging-button";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
+import { ActiveSessions } from "./active-sessions";
 import { DeployCrashScreen } from "./deploy-crash-screen";
 import { SettingRow } from "./setting-row";
 
@@ -81,6 +82,8 @@ export function SettingsPanel() {
           onChange={() => choose("deploy", "Production is already up to date.")}
         />
       </div>
+
+      <ActiveSessions />
 
       <section className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <div>

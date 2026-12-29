@@ -32,12 +32,13 @@ Open http://localhost:3000. No password works, so use **Temporary bypass for Fri
 | Invoices | Zoom in | Please don't |
 | Reports | Drag a card to Done | It comes back, slightly more done |
 | Command palette (⌘K or Ctrl+K) | Blame backend, Add AI, Move deadline | Project management |
-| Settings | Flip any switch | Regret |
+| Run security audit (⌘K) | Read the access log | Hackers with standards |
+| Settings | Flip any switch, check active sessions | Regret |
 | DevTools console | Open it | Confessions |
 
 ## Presenting to a client
 
-Press **C** (or use **Client is watching** in the sidebar). The mess disappears (the satire label stays), every chart cites a data warehouse, the PDF export finishes and growth is a steady +24%. Press **C** again and it all comes back.
+Press **C** (or use **Client is watching** in the sidebar). The mess disappears (the satire label stays), every chart cites a data warehouse, the PDF export finishes and growth is a steady +24%. It survives a refresh, too. Press **C** again and it all comes back.
 
 In a hurry? Run **Break something** from the command palette to skip to the next stage of decay.
 

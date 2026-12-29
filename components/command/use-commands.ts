@@ -7,6 +7,7 @@ import {
   Hammer,
   RotateCcw,
   ServerCrash,
+  ShieldAlert,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
@@ -79,6 +80,7 @@ export function useCommands(): Command[] {
       icon: CalendarClock,
       run: () => showToast(`Deadline moved. New launch: ${demo.moveDeadline()}.`),
     },
+    { label: "Run security audit", group: "Actions", icon: ShieldAlert, run: demo.openAudit },
     {
       label: "Write tests",
       group: "Actions",

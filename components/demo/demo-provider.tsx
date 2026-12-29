@@ -7,13 +7,22 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import { useClearToasts, useToast } from "@/components/ui/toast";
+import {
+  getClientMode,
+  getServerClientMode,
+  setClientMode,
+  subscribeToClientMode,
+} from "@/lib/client-mode-store";
 
 /** Seconds of demo after which each stage of decay begins. */
 export const DECAY_SCHEDULE_S = [15, 35, 60, 90, 120] as const;
 
+/** By now the front door has been open for a while. */
+const INTRUSION_STAGE = 3;
 const FINAL_STAGE = DECAY_SCHEDULE_S.length;
 
 /** Deadlines only ever move in one direction. */
@@ -44,6 +53,9 @@ interface DemoState {
   addAi: () => void;
   blameCount: number;
   blameBackend: () => void;
+  isAuditOpen: boolean;
+  openAudit: () => void;
+  closeAudit: () => void;
 }
 
 const DemoContext = createContext<DemoState | null>(null);
@@ -63,15 +75,21 @@ function isTyping(target: EventTarget | null): boolean {
 
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [elapsed, setElapsed] = useState(0);
-  const [isClientWatching, setIsClientWatching] = useState(false);
+  const isClientWatching = useSyncExternalStore(
+    subscribeToClientMode,
+    getClientMode,
+    getServerClientMode,
+  );
   const [deadlineIndex, setDeadlineIndex] = useState(0);
   const [aiLevel, setAiLevel] = useState(0);
   const [blameCount, setBlameCount] = useState(0);
+  const [isAuditOpen, setIsAuditOpen] = useState(false);
   const showToast = useToast();
   const clearToasts = useClearToasts();
 
   const decay = DECAY_SCHEDULE_S.filter((seconds) => elapsed >= seconds).length;
   const isFullyDecayed = decay === FINAL_STAGE;
+  const hasIntruder = decay >= INTRUSION_STAGE;
 
   useEffect(() => {
     // Software only breaks when nobody important is looking.
@@ -79,6 +97,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     const timer = setInterval(() => setElapsed((seconds) => seconds + 1), 1000);
     return () => clearInterval(timer);
   }, [isClientWatching, isFullyDecayed]);
+
+  useEffect(() => {
+    if (hasIntruder) {
+      showToast("New sign-in from Pyongyang. They used the password from the comment.", "error");
+    }
+  }, [hasIntruder, showToast]);
 
   useEffect(() => {
     if (isFullyDecayed) {
@@ -95,7 +119,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       console.clear();
       console.info("All systems nominal.");
     }
-    setIsClientWatching(!isClientWatching);
+    setClientMode(!isClientWatching);
   }, [clearToasts, isClientWatching, showToast]);
 
   const restart = useCallback(() => {
@@ -104,6 +128,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     setDeadlineIndex(0);
     setAiLevel(0);
     setBlameCount(0);
+    setIsAuditOpen(false);
   }, [clearToasts]);
 
   const skipToNextStage = useCallback(() => {
@@ -121,6 +146,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const blameBackend = useCallback(() => setBlameCount((count) => count + 1), []);
+  const openAudit = useCallback(() => setIsAuditOpen(true), []);
+  const closeAudit = useCallback(() => setIsAuditOpen(false), []);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -147,16 +174,23 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       addAi,
       blameCount,
       blameBackend,
+      // Security incidents do not exist while the client watches.
+      isAuditOpen: isAuditOpen && !isClientWatching,
+      openAudit,
+      closeAudit,
     }),
     [
       addAi,
       aiLevel,
       blameBackend,
       blameCount,
+      closeAudit,
       deadlineIndex,
       decay,
+      isAuditOpen,
       isClientWatching,
       moveDeadline,
+      openAudit,
       restart,
       skipToNextStage,
       toggleClientWatching,

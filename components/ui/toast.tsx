@@ -84,7 +84,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               layout
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, x: 32 }}
+              exit={{ opacity: 0, transition: { duration: 0.1 } }}
               className="pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-lg border border-white/20 bg-ink p-4 text-sm text-white"
             >
               {tone === "error" ? (

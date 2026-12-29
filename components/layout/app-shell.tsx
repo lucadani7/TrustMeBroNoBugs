@@ -9,13 +9,14 @@ import { CommandPalette } from "@/components/command/command-palette";
 import { DecayingText } from "@/components/demo/decay";
 import { DemoControls } from "@/components/demo/demo-controls";
 import { useDemo } from "@/components/demo/demo-provider";
+import { SecurityAudit } from "@/components/security/security-audit";
 import { Logo } from "@/components/ui/logo";
 import { SatireNotice } from "@/components/ui/satire-notice";
 import { NAV_ITEMS } from "./nav-items";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const { isClientWatching, restart, deadline, aiLevel } = useDemo();
+  const { isClientWatching, restart, deadline, aiLevel, isAuditOpen, closeAudit } = useDemo();
   const [isPaletteOpen, setIsPaletteOpen] = useState(false);
 
   useEffect(() => {
@@ -121,6 +122,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       {isPaletteOpen && <CommandPalette onClose={() => setIsPaletteOpen(false)} />}
+      {isAuditOpen && <SecurityAudit onClose={closeAudit} />}
     </div>
   );
 }
