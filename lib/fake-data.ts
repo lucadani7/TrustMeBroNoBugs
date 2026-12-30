@@ -8,6 +8,8 @@ export type KpiFormat = "currency" | "integer" | "percent";
 export interface Kpi {
   id: string;
   label: string;
+  /** Used instead of `label` while the client is watching. */
+  clientLabel?: string;
   value: number;
   change: number;
   format: KpiFormat;
@@ -104,6 +106,8 @@ export function generateKpis(): Kpi[] {
     {
       id: "conversion",
       label: "Trial conversion",
+      // The model is Math.random(). It has never been wrong twice in the same way.
+      clientLabel: "AI-predicted conversion",
       value: randomBetween(22, 38),
       change: randomBetween(1, 6),
       format: "percent",

@@ -4,6 +4,7 @@ import { KpiStrip } from "@/components/dashboard/kpi-strip";
 import { RegionChart } from "@/components/dashboard/region-chart";
 import { RevenueChart } from "@/components/dashboard/revenue-chart";
 import { SystemStatus } from "@/components/dashboard/system-status";
+import { ClientText } from "@/components/demo/client-text";
 import { DecayingText, Tape, Tilt } from "@/components/demo/decay";
 import { PageHeader } from "@/components/layout/page-header";
 
@@ -12,11 +13,17 @@ export default function DashboardPage() {
     <>
       <PageHeader
         title={
-          <DecayingText from={5} broken="Overview_final_v2_REAL">
-            Overview
-          </DecayingText>
+          <ClientText client="AI Overview">
+            <DecayingText from={5} broken="Overview_final_v2_REAL">
+              Overview
+            </DecayingText>
+          </ClientText>
         }
-        description="Performance across all workspaces, updated in real time."
+        description={
+          <ClientText client="Performance across all workspaces, powered by AI.">
+            Performance across all workspaces, updated in real time.
+          </ClientText>
+        }
         actions={<ExportReportButton />}
       />
       <KpiStrip />

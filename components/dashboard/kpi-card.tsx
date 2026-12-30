@@ -95,7 +95,9 @@ export function KpiCard({ kpi }: { kpi: Kpi }) {
         onBlur={() => setGlitch(null)}
         className="relative z-10 block h-32 w-full origin-top-left bg-canvas p-5 text-left"
       >
-        <span className="block text-sm text-muted">{kpi.label}</span>
+        <span className="block text-sm text-muted">
+          {isClientWatching ? (kpi.clientLabel ?? kpi.label) : kpi.label}
+        </span>
         <span className="mt-1.5 block text-3xl font-semibold tracking-tight tabular-nums">
           {glitch?.kind === "text" ? (
             glitch.text

@@ -169,8 +169,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
       skipToNextStage,
       deadline: DEADLINES[deadlineIndex],
       moveDeadline,
-      // One sparkle stays. Clients love AI.
-      aiLevel: isClientWatching ? Math.min(aiLevel, 1) : aiLevel,
+      // The AI exists exactly as long as the client is looking at it.
+      aiLevel: isClientWatching ? 1 : aiLevel,
       addAi,
       blameCount,
       blameBackend,
